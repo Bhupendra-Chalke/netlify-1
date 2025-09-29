@@ -1,10 +1,10 @@
-# QA Bookmarklet
+# QA Tool - Browser Extension
 
-This is a simple but powerful bookmarklet to help with quality assurance (QA) testing on web pages. It injects a floating panel onto the current page with useful information for developers and testers.
+This is a browser extension that provides a simple but powerful tool to help with quality assurance (QA) testing on web pages. It injects a floating panel onto the current page with useful information for developers and testers.
 
 ## Features
 
-The QA Tool provides the following information in a clean, collapsible interface:
+The QA Tool provides the following information in a clean, draggable, and collapsible interface:
 
 -   **Performance:** See the page load time.
 -   **Headings:** View the document's heading structure (H1-H6) to check for semantic correctness.
@@ -12,40 +12,41 @@ The QA Tool provides the following information in a clean, collapsible interface
 -   **Meta Information:** Displays the page's title, meta description, and meta keywords.
 -   **Cookies:** Shows any cookies associated with the current document.
 
-The tool's panel is also draggable, so you can move it around the screen to where it's most convenient.
+## How to Install and Use
 
-## How to Use
+Since this is an unpacked extension, you need to load it into your browser using developer mode.
 
-To use this tool, you need to host the `qa-bookmarklet.js` and `styles.css` files on a web server or a service like GitHub Pages.
+### Installation Steps (for Chrome/Edge)
 
-### 1. Update the File Paths
+1.  **Download the Files:** Clone or download this repository to a permanent location on your computer.
 
-Before you can use the bookmarklet, you need to edit two files to point to the location where you'll be hosting them:
+2.  **Open Browser Extensions Page:**
+    -   In your browser, navigate to the extensions management page. You can usually find this at:
+        -   Chrome: `chrome://extensions`
+        -   Edge: `edge://extensions`
 
-1.  **`index.html`**:
-    -   Open `index.html`.
-    -   Find the `<a>` tag with the class `bookmarklet`.
-    -   In its `href` attribute, replace `https://your-domain.com/qa-bookmarklet.js` with the actual URL to your hosted `qa-bookmarklet.js` file.
+3.  **Enable Developer Mode:**
+    -   Find the "Developer mode" toggle switch on the extensions page (usually in the top-right corner) and turn it **on**.
 
-2.  **`qa-bookmarklet.js`**:
-    -   Open `qa-bookmarklet.js`.
-    -   Near the end of the file, find the line that creates the stylesheet link.
-    -   Replace `https://your-domain.com/styles.css` with the actual URL to your hosted `styles.css` file.
+4.  **Load the Extension:**
+    -   You should now see a button that says **"Load unpacked"**. Click it.
+    -   A file dialog will open. Navigate to the directory where you saved this repository's files and select the entire folder.
 
-### 2. Host the Files
+5.  **Installation Complete:**
+    -   The "QA Tool" extension should now appear in your list of installed extensions. You can "pin" it to your toolbar for easy access.
 
-Upload `qa-bookmarklet.js` and `styles.css` to a web-accessible location. For example, if you're using GitHub Pages, they could be available at `https://your-username.github.io/your-repo/qa-bookmarklet.js` and `https://your-username.github.io/your-repo/styles.css`.
+### How to Use the Tool
 
-### 3. Install the Bookmarklet
+1.  **Navigate to a Webpage:** Go to any website you want to analyze.
 
-1.  Open the `index.html` file in your browser (either locally or from your hosted location).
-2.  Drag the "QA Tool" link and drop it onto your browser's bookmarks bar.
+2.  **Activate the Tool:**
+    -   Click the **QA Tool icon** in your browser's toolbar.
+    -   A small popup window will appear. Click the **"Analyze Page"** button.
 
-### 4. Run the Tool
-
-1.  Navigate to any website you want to test.
-2.  Click the "QA Tool" bookmarklet you just saved in your bookmarks bar.
-3.  The QA Tool panel will appear on the page. You can drag it around and expand/collapse the sections as needed. To close it, click the "X" button.
+3.  **Use the Panel:**
+    -   The QA Tool panel will appear on the webpage. You can drag it by its header to move it around.
+    -   Click on the section titles (e.g., "Performance," "Headings") to expand or collapse them.
+    -   To close the panel, click the "X" button in the top-right corner of the panel, or click the "Analyze Page" button in the popup again.
 
 ---
 

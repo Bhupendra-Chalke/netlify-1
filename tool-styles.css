@@ -9,7 +9,7 @@
     border: 1px solid #ccc;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    z-index: 9999;
+    z-index: 2147483647 !important; /* Use a very high z-index */
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 14px;
     color: #333;
@@ -34,6 +34,7 @@
     margin: 0;
     font-size: 16px;
     font-weight: 600;
+    color: #333;
 }
 
 /* Close Button */
@@ -61,8 +62,6 @@
     margin-bottom: 10px;
     border: 1px solid #ddd;
     border-radius: 4px;
-}
-#qa-tool-content details[open] {
     background-color: #fff;
 }
 
@@ -71,9 +70,9 @@
     cursor: pointer;
     padding: 10px;
     background-color: #fafafa;
-    border-bottom: 1px solid #ddd;
-    border-radius: 4px;
+    border-radius: 3px;
 }
+
 #qa-tool-content details[open] summary {
     border-bottom: 1px solid #ddd;
     border-bottom-left-radius: 0;
@@ -82,7 +81,12 @@
 
 .qa-tool-section-content {
     padding: 10px;
+    border-top: 1px solid #ddd;
 }
+#qa-tool-content details[open] .qa-tool-section-content {
+     border-top: none;
+}
+
 
 .qa-tool-section-content p {
     margin: 0 0 10px 0;
@@ -96,30 +100,4 @@
 }
 .qa-tool-section-content li {
     margin-bottom: 5px;
-}
-
-/* Bookmarklet link on the index page */
-.container {
-    max-width: 600px;
-    margin: 50px auto;
-    padding: 20px;
-    text-align: center;
-    font-family: sans-serif;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-}
-
-.bookmarklet {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #007bff;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    font-weight: bold;
-    border: 2px dashed #fff;
-    box-shadow: 0 0 0 2px #007bff;
-}
-.bookmarklet:hover {
-    background-color: #0056b3;
 }

@@ -1,0 +1,16 @@
+{
+    "manifest_version": 3,
+    "name": "QA Tool",
+    "version": "1.0",
+    "description": "A browser extension for easy QA testing on any website.",
+    "permissions": [
+        "scripting",
+        "activeTab"
+    ],
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "background": {
+        "service_worker": "background.js"
+    }
+}
