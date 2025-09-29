@@ -1,70 +1,61 @@
-# QA Tool - Browser Extension
+# Python Site-Wide QA Checker
 
-This is a browser extension that provides a powerful tool to help with quality assurance (QA) testing on web pages. It injects a floating panel onto the current page with both generic and site-specific information for developers and testers.
+This is a powerful Python script that automatically crawls an entire website and checks every page against a configurable QA checklist. It's designed to find common issues like broken links, incorrect content structures, and untranslated text across a whole site, saving significant manual testing time.
 
 ## Features
 
-The QA Tool provides the following checks in a clean, draggable, and collapsible interface:
-
-### Site-Specific Checklist
-*   **Link Health:**
-    *   Checks Top Navigation and Footer links for `404` errors.
-    *   Flags any internal e-commerce links that incorrectly open in a new window.
-*   **Promotions & Content:**
-    *   **"We Recommend" Section:** Validates that it has 4 blocks, the "Ink Finder" is first, and the header is in sentence case.
-    *   **"Our Top Picks" Section:** Scans for and lists any products marked as "Out of Stock."
-    *   **"ADVICE & INSPIRATION" Section:** Validates that it has exactly 3 blocks and a sentence-case header.
-*   **General Page Health:**
-    *   **Untranslated Text Finder:** Scans the page for common untranslated text placeholders (e.g., "[TBC]", "TRANSLATE") and provides a "Find" button to scroll to and highlight the issue.
-
-### Generic Page Analysis
-*   **Performance:** See the page load time.
-*   **Headings:** View the document's heading structure (H1-H6).
-*   **Images without Alt Text:** Lists all images missing an `alt` attribute.
-*   **Meta Information:** Displays the page's title, meta description, and keywords.
-*   **Cookies:** Shows any cookies associated with the current document.
+-   **Automated Crawler:** Starts at a given URL and systematically discovers and visits every internal page.
+-   **Configurable QA Checks:** All checks are driven by a `config.json` file, so you can easily adapt the tool to your site's specific HTML structure without changing the code.
+-   **Comprehensive Checklist:**
+    -   **Link Health:** Checks for broken links (404s) and internal links that improperly open in a new window.
+    -   **Content Structure:** Validates complex rules for specific sections (e.g., "We Recommend" must have 4 blocks, "Advice & Inspiration" must have 3).
+    -   **Out of Stock:** Scans product sections and flags any items marked as out of stock.
+    -   **Untranslated Text:** Searches the entire site for common translation placeholders (e.g., "[TBC]", "TRANSLATE").
+-   **HTML Reporting:** Generates a clean, self-contained `report.html` file that summarizes all issues found, with collapsible sections for each page, making it easy to review and share the results.
 
 ---
 
-## **IMPORTANT: Configuration**
+## How to Use
 
-For the **Site-Specific Checklist** features to work, you **must** configure the CSS selectors in the `content.js` file to match your website's HTML structure.
+### 1. Installation
 
-1.  Open the `content.js` file.
-2.  At the top of the file, you will find a `SELECTORS` object.
-3.  Update the placeholder values to be the correct CSS selectors for your site.
+First, you need to install the necessary Python libraries.
 
-Here is a description of each selector:
+```bash
+# Install the dependencies from requirements.txt
+pip install -r requirements.txt
+```
 
-| Selector Name                   | Description                                                                     |
-| ------------------------------- | ------------------------------------------------------------------------------- |
-| `topNavLinks`                   | Selects all links within the main top navigation bar.                           |
-| `footerLinks`                   | Selects all links within the page footer.                                       |
-| `offerBlocks`                   | Selects the promotional offer blocks (used for counting, etc.).                 |
-| `weRecommendContainer`          | Selects the main container element for the "We Recommend" section.              |
-| `weRecommendBlocks`             | Selects the individual items/blocks within the "We Recommend" section.          |
-| `inkFinder`                     | A specific selector for the "Ink Finder" block to check if it's the first item. |
-| `ourTopPicksItems`              | Selects the product items within the "Our Top Picks" section.                   |
-| `outOfStockIndicator`           | Selects the element inside a product item that indicates it is out of stock.    |
-| `rangeExplorerLinks`            | Selects links within the "Range Explorer" section.                              |
-| `adviceInspirationContainer`    | Selects the main container for the "ADVICE & INSPIRATION" section.              |
-| `adviceInspirationBlocks`       | Selects the individual items/blocks within that section.                        |
-| `genericUntranslatedPattern`    | A regular expression to find untranslated text. Adjust as needed.               |
+### 2. Configuration
 
----
+This is the most important step. Before running the script, you must configure it for your website.
 
-## How to Install and Use
+Open the `config.json` file and edit the values to match your site's structure.
 
-### Installation (for Chrome/Edge)
+-   `"startUrl"`: The full URL where the crawler should begin.
+-   `"maxPages"`: A safety limit to control how many pages the crawler will visit.
+-   `"selectors"`: This object contains all the CSS selectors the script uses to find elements on the page. **You must update these to match your site's HTML.**
+    -   `"topNavLinks"`: Selects all links in the main navigation.
+    -   `"footerLinks"`: Selects all links in the footer.
+    -   `"weRecommendContainer"`: Selects the container of the "We Recommend" section.
+    -   `"weRecommendBlocks"`: Selects the individual items inside the "We Recommend" section.
+    -   `"inkFinder"`: A specific selector for the "Ink Finder" block.
+    -   `"ourTopPicksItems"`: Selects product items in the "Our Top Picks" section.
+    -   `"outOfStockIndicator"`: Selects the element that marks a product as out of stock.
+    -   `"adviceInspirationContainer"`: Selects the container of the "ADVICE & INSPIRATION" section.
+    -   `"adviceInspirationBlocks"`: Selects the individual items inside that section.
+-   `"genericUntranslatedPattern"`: A regular expression for finding untranslated text. You can add more patterns using the `|` (OR) operator (e.g., `"\\[TBC\\]|TRANSLATE|PLACEHOLDER"`).
 
-1.  **Download the Files:** Clone or download this repository to a permanent location on your computer.
-2.  **Open Extensions Page:** Navigate to `chrome://extensions` (or `edge://extensions`).
-3.  **Enable Developer Mode:** Turn on the "Developer mode" toggle.
-4.  **Load the Extension:** Click **"Load unpacked"** and select the folder containing these files.
-5.  **Pin the Extension:** Pin the "QA Tool" to your toolbar for easy access.
+### 3. Running the Checker
 
-### How to Use
+Once the configuration is set, run the script from your terminal:
 
-1.  **Navigate to a Webpage:** Go to the website you want to analyze.
-2.  **Activate the Tool:** Click the QA Tool icon in your toolbar and then click the **"Analyze Page"** button.
-3.  **Review the Panel:** The QA Tool panel will appear. You can drag it by its header and expand/collapse the sections to see the results.
+```bash
+python site_checker.py
+```
+
+The script will print its progress in the console as it crawls and checks each page.
+
+### 4. Viewing the Report
+
+When the script is finished, it will generate a file named `report.html` in the same directory. Open this file in any web browser to see a full summary of all the issues found across the site.

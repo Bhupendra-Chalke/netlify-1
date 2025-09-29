@@ -1,0 +1,18 @@
+{
+    "startUrl": "https://www.canon.ie/store/",
+    "maxPages": 100,
+    "selectors": {
+        "topNavLinks": "#main-nav a",
+        "footerLinks": "footer a",
+        "offerBlocks": ".offer-block",
+        "weRecommendContainer": "#we-recommend",
+        "weRecommendBlocks": ".ro-block",
+        "inkFinder": "#ink-finder",
+        "ourTopPicksItems": "#top-picks .product-item",
+        "outOfStockIndicator": ".out-of-stock",
+        "rangeExplorerLinks": "#range-explorer a",
+        "adviceInspirationContainer": "#advice-inspiration",
+        "adviceInspirationBlocks": ".inspiration-block"
+    },
+    "genericUntranslatedPattern": "\\[TBC\\]|TRANSLATE"
+}
