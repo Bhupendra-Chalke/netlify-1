@@ -4,7 +4,8 @@
   "version": "1.0",
   "description": "A simple extension to switch between staging and live URLs.",
   "permissions": [
-    "activeTab"
+    "activeTab",
+    "tabs"
   ],
   "action": {
     "default_popup": "popup.html",

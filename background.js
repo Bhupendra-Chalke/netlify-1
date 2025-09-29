@@ -17,7 +17,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         }
 
         if (newUrl) {
-          chrome.tabs.update(currentTab.id, { url: newUrl });
+          chrome.tabs.create({ url: newUrl });
         }
       }
     });
